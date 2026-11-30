@@ -78,6 +78,10 @@
     // 2026-12-05 촬영 후 별도 제거 PR에서 이 grant와 대응 테스트를 함께 제거 예정 (자동 만료 아님)
     { "src": ["100.115.194.10"], "dst": ["100.69.83.58"], "ip": ["tcp:9001"] },
 
+    // 시연 예외: 대시보드 VM(Tailscale IP) → A·B core-api TCP 4000
+    // 임시 허용: 시연 후 별도 PR에서 이 grant와 대응 테스트를 함께 제거 (자동 만료 아님)
+    { "src": ["100.115.194.10"], "dst": ["core-api-a", "core-api-b"], "ip": ["tcp:4000"] },
+
     // DB 복제·백업 (EX-13). 상대 사이트 → DB로만, 출발지는 DB 주소와 그 사이트 노드(DB 경로 광고)
     // 복제 3306: 평소 B(Replica) → db-a, A 장애로 B를 Primary로 올리면 A → db-b. 승격 때 ACL을 고치지 않도록 양방향 둠
     { "src": ["tag:durian-onprem-b", "db-b"], "dst": ["db-a"], "ip": ["tcp:3306"] },
@@ -98,6 +102,9 @@
   "tests": [
     // 시연 예외: student → kolla-b runner. 2026-12-05 촬영 후 grant와 함께 제거 예정
     { "src": "100.115.194.10", "accept": ["100.69.83.58:9001"] },
+
+    // 시연 예외: 대시보드 VM → A·B core-api. 시연 후 grant와 함께 제거 예정
+    { "src": "100.115.194.10", "accept": ["core-api-a:4000", "core-api-b:4000"] },
 
     // Monitor는 지표·API 조회만. SSH·k8s API·DB는 못 감
     { "src": "tag:durian-monitor",
